@@ -1,0 +1,29 @@
+const platform = document.getElementById("platform");
+const post = document.getElementById("post");
+const count = document.getElementById("count");
+const publish = document.getElementById("publish");
+
+function validate() {
+    let limit = parseInt(platform.value);
+    let used = post.value.length;
+    let left = limit - used;
+
+    count.innerHTML = "Characters Left: " + left;
+
+    if (left < 0) {
+        count.style.color = "red";
+        publish.disabled = true;
+    } else {
+        count.style.color = "green";
+        publish.disabled = false;
+    }
+}
+
+platform.addEventListener("change", validate);
+post.addEventListener("input", validate);
+
+publish.addEventListener("click", () => {
+    alert("Post Published Successfully!");
+});
+
+validate();
